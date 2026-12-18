@@ -1,3 +1,25 @@
 spring:
   application:
     name: unified-spring-boot
+  sql:
+    init:
+      mode: never
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  data:
+    redis:
+      connect-timeout: 1s
+      timeout: 1s
+      repositories:
+        enabled: false
+
+app:
+  auth:
+    signing-key: ${JWT_SIGNING_KEY:}
+    issuer: unified-spring-boot
+    access-token-ttl: 1h
+
+server:
+  port: 8080
